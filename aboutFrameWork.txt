@@ -1,0 +1,33 @@
+inc folder :  header , footer гээд бүх төрлийн тохиргоонууд
+            conf.php - тохиргоо
+logs folder : алдаа error-уудыг энд
+pages folder : вебийн хуудсууд
+www folder : гаднаас хандаж буй хүмүүс энэ доторхыг л харна.
+             javascript css font
+
+=========      FRONT_CONTROLLER ===========================================
+<?php
+$page = $_GET['page'];
+echo $page;
+
+    if($page == 'home'){
+        require '../pages/home.php';
+    }
+    elseif( $page == 'contact'){
+        require '../pages/contact.php';
+    }
+    else {
+        require '../pages/' . $page . '.php';
+  }
+echo $_SERVER['REQUEST_URI'];
+echo '<br>hello from index';
+echo '<pre>';
+print_r($_SERVER);
+
+echo "<pre>";
+print_r($_SERVER['QUERY_STRING']);
+echo "<br>" . $_GET['phone'];
+
+
+require "../pages/contact.php";
+============================================================
