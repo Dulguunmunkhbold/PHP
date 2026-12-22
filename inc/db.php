@@ -22,10 +22,21 @@ function _fetch($stmt)
 {
     return mysqli_stmt_fetch($stmt);
 }
+
+function _exec($sql, $types, $sqlParams, &$count)
+{
+    global $con;
+    $stmt = mysqli_prepare($con, $sql);
+    mysqli_stmt_bind_param($stmt, $types, ...$sqlParams);
+    $success = mysqli_stmt_execute($stmt);
+    $count   = mysqli_stmt_affected_rows($stmt);
+    _close_stmt($stmt);
+    return $success;
+}
 function _close_stmt($stmt)
 {
     mysqli_stmt_close($stmt);
-    echo "<br> closed statement <br>";
+    echo "<br> closed statement ";
 }
 function _close($stmt = null) // close connection
 {
@@ -34,5 +45,5 @@ function _close($stmt = null) // close connection
     }
     global $con;
     mysqli_close($con);
-    echo "<br> closed connection <br>";
+    echo "<br> closed connection ";
 }
