@@ -9,7 +9,9 @@ function _select(&$stmt, &$count, $sql, $types, $sqlParams,  &  ...$bindParams)
 {
     global $con;
     $stmt = mysqli_prepare($con, $sql);
-    mysqli_stmt_bind_param($stmt, $types, ...$sqlParams); // ... = spread operator arrayийг задлана
+    if (! is_null($types)) {
+        mysqli_stmt_bind_param($stmt, $types, ...$sqlParams); // ... = spread operator arrayийг задлана
+    }
     mysqli_stmt_execute($stmt);
     // store resultset горим нь өгөгдлийн сангаар 10GB өгөгдлийг ч авчирч магагдгүй буюу бүгдийг нь php-рүү аваад ирдэг
     mysqli_stmt_store_result($stmt);
@@ -18,6 +20,20 @@ function _select(&$stmt, &$count, $sql, $types, $sqlParams,  &  ...$bindParams)
     mysqli_stmt_bind_result($stmt, ...$bindParams);
 
 }
+
+function _selectAll(&$stmt, &$count, $sql,  &  ...$bindParams)
+{
+    // global $con;
+    // $stmt = mysqli_prepare($con, $sql);
+    // mysqli_stmt_execute($stmt);
+    // // store resultset горим нь өгөгдлийн сангаар 10GB өгөгдлийг ч авчирч магагдгүй буюу бүгдийг нь php-рүү аваад ирдэг
+    // mysqli_stmt_store_result($stmt);
+    // $count = mysqli_stmt_num_rows($stmt); // Нэгэнт бүгдийг нь аваад ирчихсэн бол тоолж болно.
+
+    // mysqli_stmt_bind_result($stmt, ...$bindParams);
+    _select($stmt, $count, $sql, null, null, $bindParams);
+}
+
 function _fetch($stmt)
 {
     return mysqli_stmt_fetch($stmt);

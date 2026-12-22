@@ -22,6 +22,9 @@ $success = _exec("delete from users where id  = ?",
 );
 echo "<br> count = {$count}";
 echo "success = {$success}";
-
+_selectAll($stmt, $count, "select id from users", $id);
+while (_fetch($stmt)) {
+    echo "<br>id : " . $id;
+}
 //_close_stmt($stmt); // close хийж байж STORE RESULTSET ээр ирсэн олон өгөгдлийг чөлөөлнө.
 _close($stmt);
