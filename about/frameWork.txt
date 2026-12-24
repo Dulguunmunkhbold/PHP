@@ -1,0 +1,5 @@
+inc folder :  header , footer гээд бүх төрлийн тохиргоонууд
+            conf.php - тохиргоо
+logs folder : алдаа error-уудыг энд
+pages folder : вебийн хуудсууд
+www folder : гаднаас хандаж буй хүмүүс энэ доторхыг л харна.

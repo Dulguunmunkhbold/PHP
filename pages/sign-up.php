@@ -4,7 +4,7 @@
 <head>
 
     <meta charset="utf-8" />
-    <title>Finance.me | Хувийн санхүү </title>
+    <title><?php echo ucfirst(DOMAIN) ?> | Хувийн санхүү </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
     <meta content="Themesbrand" name="author" />
@@ -36,63 +36,79 @@
 
                         <div class="px-2 mt-2">
                             <h4 class="text-muted font-size-18 mb-2 text-center">Үнэгүй бүртгүүл</h4>
-                            <p class="text-muted text-center"> get finance account </p>
+                            <p class="text-muted text-center"> get <?php echo DOMAIN ?> account </p>
 
-                            <form class="form-horizontal my-4" action="index.html">
-
+                            <form class="form-horizontal my-4" action="/sign-up-save" method="post">
                                 <div class="form-group">
-                                    <label for="username">Username</label>
+                                    <label for="username">Таны нэр</label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text" id="basic-addon1"><i
-                                                    class="far fa-user"></i></span>
+                                                    class=" fas fa-user"></i></span>
                                         </div>
-                                        <input type="text" class="form-control" id="username"
-                                            placeholder="Enter username">
+                                        <!-- GET нь URL-ээр дамжуулахыг хэлдэг
+                                             POST -->
+                                        <input type="text" class="form-control" value="DULGUUN" id="username"
+                                            name="username" placeholder="Та нэрээ бичнэ үү">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="username">Утас</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text" id="basic-addon1"><i
+                                                    class="fas fa-mobile-alt"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" value="99087878" id="phone" name="phone"
+                                            placeholder="Утасны дугаараа оруулна уу">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="username">Email Address</label>
+                                    <label for="username">Email хаяг</label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text" id="basic-addon2"><i
                                                     class="far fa-envelope"></i></span>
                                         </div>
-                                        <input type="text" class="form-control" id="email" placeholder="Email Address">
+                                        <input type="text" class="form-control" value="hiasdfjl@gmail.com " id="email"
+                                            name="email" placeholder="dulguun@gmail.com etc">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="userpassword">Password</label>
+                                    <label for="userpassword">Нууц үг</label>
                                     <div class="input-group">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text" id="basic-addon3"><i
                                                     class="fas fa-lock"></i></span>
                                         </div>
-                                        <input type="password" class="form-control" id="userpassword"
-                                            placeholder="Enter password">
+                                        <input type="password" class="form-control" value="12312312" id="userpassword"
+                                            name="userpassword" placeholder="Нууц үгээ оруулна уу">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="userpassword">Confirm Password</label>
+                                    <label for="userpassword">Нууц үгээ дахин оруулна</label>
                                     <div class="input-group mb-3">
                                         <div class="input-group-prepend">
                                             <span class="input-group-text" id="basic-addon4"><i
                                                     class="fas fa-key"></i></span>
                                         </div>
-                                        <input type="password" class="form-control" id="confirmpassword"
-                                            placeholder="Confirm password">
+                                        <input type="password" class="form-control" value="12312312"
+                                            id="confirmpassword" name="confirmpassword" placeholder="нууц үг">
                                     </div>
                                 </div>
 
                                 <div class="form-group mt-4">
                                     <div class="custom-control custom-checkbox">
-                                        <input type="checkbox" class="custom-control-input" id="customControlInline">
-                                        <label class="custom-control-label" for="customControlInline">
-                                            <span class="font-13 text-muted mb-0">By registering you agree to the Amezia
-                                                <a href="#">Terms of Use</a></span>
+                                        <input type="checkbox" class="custom-control-input" id="terms" name="terms">
+                                        <label class=" custom-control-label" for="terms">
+                                            <span class="font-13 text-muted mb-0"> Бүртгүүлсэнээр би
+                                                <?php echo DOMAIN; ?>
+                                                -ийн
+
+                                                <a href="#"> үйлчилгээний нөхцөлийг</a> хүлээн зөвшөөрч байна.</span>
                                         </label>
                                     </div>
                                 </div>
@@ -104,19 +120,20 @@
                                 <div class="form-group mb-0 row">
                                     <div class="col-12 mt-2">
                                         <button class="btn btn-primary btn-block waves-effect waves-light"
-                                            type="submit">Register <i class="fas fa-sign-in-alt ml-1"></i></button>
+                                            type="submit">Бүртгүүлэх <i class="fas fa-sign-in-alt ml-1"></i></button>
                                     </div>
                                 </div>
                             </form>
                         </div>
                         <div class="m-2 text-center bg-light p-4 text-primary">
-                            <h4 class="">Already have an account ? </h4>
-                            <p class="font-size-13">Join <span>Amezia</span> Now</p>
-                            <a href="#" class="btn btn-primary waves-effect waves-light">Log In</a>
+                            <h4 class="">Та бүртгэлтэй хэрэглэгч үү ?</h4>
+                            <p class="font-size-13">Join <span><?php echo DOMAIN ?></span> Now</p>
+                            <a href="#" class="btn btn-primary waves-effect waves-light">Нэвтрэх</a>
                         </div>
                         <div class="mt-4 text-center">
-                            <p class="mb-0">© 2018-2020 Amezia. Crafted with <i class="mdi mdi-heart text-danger"></i>
-                                by Themesbrand</p>
+                            <p class="mb-0">© 2026 December <?php echo strtoupper(DOMAIN) ?>. Бүтээсэн <i
+                                    class="mdi mdi-heart text-danger"></i>
+                                Дөлгөөн 1234.mn PHP </p>
                         </div>
                     </div>
                 </div>
@@ -124,10 +141,11 @@
             <div class="col-lg-9 p-0 vh-100  d-flex justify-content-center">
                 <div class="accountbg d-flex align-items-center">
                     <div class="account-title text-center text-white">
-                        <h4 class="mt-3 text-white">Welcome To <span class="text-warning">AMEZIA</span> </h4>
-                        <h1 class="text-white">Let's Get Started</h1>
-                        <p class="mt-3 font-size-14">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
-                            laoreet tellus ut tincidunt euismod.</p>
+                        <h4 class="mt-3 text-white"><?php echo DOMAIN; ?> <span class="text-warning"> тавтай
+                                морил</span>
+                        </h4>
+                        <h1 class="text-white">Сүпер найдвартай</h1>
+                        <p class="mt-3 font-size-14">Олсон мөнгөө ариг гамтай хадгалмаар байна уу?</p>
                         <div class="border w-25 mx-auto border-warning"></div>
                     </div>
                 </div>

@@ -40,7 +40,11 @@
      // $script =ROOT . '/pages'.  $_SERVER['REDIRECT_URL'] . '.php';
      // require($script);
      // echo "<br> script = " . $script;
-
+     function redirect($url)
+     {
+         header("Location: $url");
+         exit;
+     }
      function dd($arr)
      {
          echo "<pre>";
@@ -60,7 +64,7 @@
          // mусгай тэмдэгтүүдийг зүгээр л бичиглэл болгоно.
          $value = addslashes($value);
 
-         if (! is_null($length) && mb_strlen($value) >= $length) {
+         if (! is_null($length) && mb_strlen($value) > $length) {
         $value = mb_substr($value, 0, $length);
         echo "security alert! :$name нь урт байна. ";
          }
